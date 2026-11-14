@@ -1,0 +1,13 @@
+flowchart LR
+    L["All registered features<br/>scheduler, collector, ingest, ..."] --> FL{"appliesTo(ctx)?"}
+    FL -->|"yes"| ACT["Active features"]
+    FL -->|"no"| SKIP["Skipped - no code runs"]
+    ACT --> ST["start(ctx)"]
+    classDef src fill:#0d47a1,stroke:#002171,color:#ffffff,stroke-width:3px
+    classDef gate fill:#ff6d00,stroke:#8a3b00,color:#000000,stroke-width:3px
+    classDef ok fill:#1b5e20,stroke:#003300,color:#ffffff,stroke-width:3px
+    classDef no fill:#616161,stroke:#212121,color:#ffffff,stroke-width:3px
+    class L src
+    class FL gate
+    class ACT,ST ok
+    class SKIP no
