@@ -1,0 +1,24 @@
+flowchart LR
+    C["Caller / HTTP / other actor"] --> M["Actor mailbox"]
+    M --> N["Node: one WasmRuntime"]
+    N -->|"handle(msg) — one call"| S[("Store: one per actor, for its whole life")]
+    S --> G["Guest code: Rust, Python, Go, TypeScript"]
+    G -->|"host calls: send, kv, locks, ..."| H["HostFunctions: tenant scope, limits"]
+    H --> Services["Node services"]
+
+    classDef ingress fill:#1d4ed8,stroke:#93c5fd,stroke-width:2px,color:#ffffff
+    classDef runtime fill:#0f766e,stroke:#5eead4,stroke-width:2px,color:#ffffff
+    classDef state fill:#6d28d9,stroke:#c4b5fd,stroke-width:2px,color:#ffffff
+    classDef guest fill:#b45309,stroke:#fcd34d,stroke-width:2px,color:#ffffff
+    classDef host fill:#be123c,stroke:#fda4af,stroke-width:2px,color:#ffffff
+    classDef service fill:#334155,stroke:#cbd5e1,stroke-width:2px,color:#ffffff
+
+    class C,M ingress
+    class N runtime
+    class S state
+    class G guest
+    class H host
+    class Services service
+
+    linkStyle default stroke:#64748b,stroke-width:2px
+
